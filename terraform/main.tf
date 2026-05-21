@@ -39,3 +39,14 @@ module "redirect_lambda" {
   table_arn          = module.ddb.table_arn
   log_retention_days = var.log_retention_days
 }
+
+module "api" {
+  source                        = "./modules/apigateway"
+  api_name                      = "shortener-api-${local.env}"
+  stage_name                    = "v1"
+  shorten_lambda_invoke_arn     = module.shorten_lambda.invoke_arn
+  shorten_lambda_function_name  = module.shorten_lambda.function_name
+  redirect_lambda_invoke_arn    = module.redirect_lambda.invoke_arn
+  redirect_lambda_function_name = module.redirect_lambda.function_name
+  log_retention_days            = var.log_retention_days
+}
